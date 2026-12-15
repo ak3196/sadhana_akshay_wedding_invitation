@@ -1,1 +1,0 @@
-# sadhana_akshay_wedding_invitation

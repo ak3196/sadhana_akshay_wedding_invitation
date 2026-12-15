@@ -45,3 +45,204 @@ body.on #toran{transform:none}
 /* hero */
 #hero{justify-content:flex-start;gap:6px;padding:calc(84px + env(safe-area-inset-top,0px)) 16px 0;background:linear-gradient(var(--paper),#f9e9d2)}
 .win{position:relative;width:min(84vw,320px);height:min(42vh,380px);border-radius:999px 999px 16px 16px;overflow:hidden;border:2px solid #c9a24b;box-shadow:0 0 0 6px var(--paper),0 0 0 7.5px #c9a24b99,0 14px 30px #8b1a2b33;margin-top:8px;z-index:2}
+.win .bg{position:absolute;inset:0;background:url(assets/scene.jpg) 50% 30%/cover;animation:kb 24s ease-in-out infinite alternate;will-change:transform}
+.win::after{content:"";position:absolute;left:-50%;top:-20%;width:200%;height:80%;background:conic-gradient(from 200deg at 50% 0,transparent 0 40deg,#fff3c077 55deg,transparent 70deg,#fff3c055 95deg,transparent 110deg);animation:rays 14s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.22) translateY(-2%)}}
+@keyframes rays{to{transform:rotate(8deg)}}
+.names{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
+.names .script{font-size:clamp(2.4rem,12vw,3.4rem)}
+.dt{align-self:flex-start;text-align:left;max-width:56%;margin-top:10px;z-index:3}
+.dt b{display:block;font-size:1.45rem;color:var(--navy);line-height:1.2}
+.cpl{position:absolute;z-index:5;right:3%;bottom:34px;height:min(25vh,210px);transform:translateX(70px);opacity:0;transition:all 1.6s 1.4s cubic-bezier(.2,1.2,.4,1)}
+.in .cpl{transform:none;opacity:1;animation:wk 3.5s 3s ease-in-out infinite alternate}
+@keyframes wk{to{transform:translateY(-4px) rotate(1deg)}}
+.cp{-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
+.inst{width:130px;animation:bob 3s ease-in-out infinite}
+.bird{position:absolute;z-index:3;font-size:1.6rem;left:-10%;animation:fly 16s linear infinite}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(60vw,-40px) rotate(-8deg)}100%{transform:translate(120vw,20px)}}
+.lot{position:absolute;left:0;right:0;bottom:0;z-index:6;width:100%;transform-origin:bottom;transform:scaleY(0);opacity:0;transition:transform 1.8s cubic-bezier(.2,1.2,.4,1),opacity 1s}
+.in .lot{transform:none;opacity:1}
+.leaf{position:absolute;bottom:0;width:90px;z-index:1;transform-origin:bottom;animation:lsw 5s ease-in-out infinite alternate}
+.leaf.l{left:-6px}.leaf.rr{right:-6px;animation-delay:-2s}
+@keyframes lsw{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+/* monogram */
+.mono{width:min(78vw,310px);transform:scale(.6) rotate(-6deg);opacity:0;transition:all 1.4s cubic-bezier(.2,1.3,.4,1)}
+.in .mono{transform:none;opacity:1}
+.glow{position:absolute!important;width:min(100vw,420px);aspect-ratio:1;border-radius:50%;background:radial-gradient(#f59b1b55,transparent 65%);animation:pu 3s infinite alternate;z-index:0}
+@keyframes pu{to{transform:scale(1.2);opacity:.5}}
+/* families */
+.fam{width:min(100%,360px);padding:18px;border-radius:120px 120px 14px 14px;border:1.5px solid #c9a24b;background:#fff9;box-shadow:0 0 0 5px var(--paper),0 0 0 6.5px #c9a24b88}
+.fam:nth-of-type(1){transform:translateX(-60px)}.fam.b{transform:translateX(60px)}
+.in .fam{transform:none}
+.fam h2{font-size:2rem}
+/* timeline */
+.tl{position:relative;width:min(100%,380px);display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #6b7a1fa0;transform-origin:top;transform:scaleY(0);transition:transform 3s ease-out}
+.tl.in::before{transform:scaleY(1)}
+.ev{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;min-height:128px;text-align:center}
+.ev:nth-child(even) img{order:2}
+.ev img{width:100%;max-height:150px;object-fit:contain;transform:scale(.4);opacity:0;transition:all 1s cubic-bezier(.2,1.5,.4,1)}
+.ev.in img{transform:none;opacity:1;animation:bob 4s 1s ease-in-out infinite}
+.ev div{opacity:0;transform:translateX(30px);transition:all .9s .25s}
+.ev:nth-child(even) div{transform:translateX(-30px)}
+.ev.in div{opacity:1;transform:none}
+.ev b{display:block;font-size:1.6rem;color:var(--navy)}
+.ev span{font-size:1.05rem;line-height:1.3;display:block}
+/* saptapadi */
+.fire{position:relative;width:90px;height:110px}
+.fire::after{content:"";position:absolute;bottom:0;left:0;right:0;height:34px;background:linear-gradient(#f59b1b 0 33%,#fff0 33% 38%,#f59b1b 38% 70%,#fff0 70% 76%,#f59b1b 76%);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.fire i{position:absolute;bottom:30px;left:50%;width:34px;height:70px;margin-left:-17px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:linear-gradient(#fff6c8,#ffc02e 45%,#ff6a1a);transform-origin:bottom;animation:fk .9s infinite alternate;box-shadow:0 0 18px #f59b1b88}
+.fire i:nth-child(2){left:28%;width:26px;height:50px;animation-delay:-.3s;opacity:.9}.fire i:nth-child(3){left:72%;width:26px;height:46px;animation-delay:-.6s;opacity:.9}
+@keyframes fk{from{transform:scale(1,.9) skewX(3deg)}to{transform:scale(1.1,1.08) skewX(-4deg)}}
+.cap{min-height:96px}
+.cap b{display:block;font-size:2rem;color:var(--navy);transition:opacity .4s}
+.steps{display:flex;gap:6px;justify-content:center}
+.steps div{width:42px;opacity:.28;transition:all .5s;color:var(--mar);fill:var(--mar);font-size:.9rem;font-weight:700}
+.steps div.on{opacity:1;transform:translateY(-8px) scale(1.2);filter:drop-shadow(0 0 8px #f59b1b);color:#c0392b}
+.steps svg{width:30px;height:46px}
+/* countdown */
+.cd{display:flex;gap:10px}
+.cd div{width:74px;padding:12px 0;border-radius:40px 40px 10px 10px;border:1.5px solid #c9a24b;background:#fff9}
+.cd span{display:block;font-size:2.2rem;font-weight:700;color:var(--navy)}
+.cd small{font-size:.8rem;color:var(--olive);text-transform:uppercase;letter-spacing:.1em}
+.btn{display:inline-block;padding:11px 26px;border-radius:99px;border:1.5px solid var(--mar);color:var(--mar);text-decoration:none;font-weight:700;background:#fffa;position:relative;z-index:3}
+/* finale */
+#fin{background:radial-gradient(ellipse at 50% 40%,#b01426,#7a0a16 80%);color:#fff;gap:14px}
+#fin::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#ffffff22 2px,transparent 2.5px) 0 0/26px 26px;z-index:0}
+#fin .script{color:#fff}
+#fin .te,#fin h2{color:#ffe2a6}
+#fin .btn{color:#ffe2a6;border-color:#ffe2a6;background:#0003}
+.petal{position:fixed;top:-30px;border-radius:70% 0 70% 0;opacity:.85;pointer-events:none;z-index:40;will-change:transform;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(600deg)}}
+/* slide mode */
+html,body{height:100%;overflow:hidden}
+body{position:fixed;inset:0;width:100%}
+section{position:absolute!important;inset:0;min-height:0;height:100%;opacity:0;visibility:hidden;transform:translateX(44px);transition:opacity .7s,transform .8s cubic-bezier(.3,.8,.3,1),visibility .7s;overflow:hidden;padding-top:calc(72px + env(safe-area-inset-top,0px));padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+section.before{transform:translateX(-44px)}
+section.on{opacity:1;visibility:visible;transform:none;z-index:3}
+section.tall{justify-content:center}
+#hero{padding-top:calc(84px + env(safe-area-inset-top,0px));padding-bottom:0}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;width:min(100%,380px);margin-top:2px}
+.tl::before{display:none}
+.tl .ev{display:flex;flex-direction:column;align-items:center;min-height:0;gap:2px}
+.tl .ev:nth-child(even) img{order:0}
+.tl .ev img{max-height:13vh;width:auto;max-width:100%}
+.tl .ev b{font-size:1.2rem}.tl .ev span{font-size:.9rem}
+.tl .ev div{transform:translateY(14px)!important}.tl .ev.in div{transform:none!important}
+@media(max-height:700px){section{gap:6px}h2{font-size:1.7rem}.tl .ev img{max-height:11vh}}
+#nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:35;display:none;align-items:center;justify-content:center;gap:8px;pointer-events:none}
+body.on #nav{display:flex}
+#nav button{pointer-events:auto;width:34px;height:34px;border-radius:50%;border:1.5px solid #c9a24b;background:#fffd;color:#1d4f6e;font-size:1.3rem;line-height:1;font-family:inherit;padding:0}
+#dots{display:flex;gap:6px;pointer-events:auto;background:#fffc;padding:9px 11px;border-radius:99px;border:1px solid #c9a24b}
+#dots i{width:7px;height:7px;border-radius:50%;background:#c9a24b77;transition:all .4s}
+#dots i.a{background:#8b1a2b;width:20px;border-radius:4px}
+</style>
+<noscript><style>section:first-of-type{opacity:1;visibility:visible;transform:none}#cover{display:none}.r{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="ft" viewBox="0 0 24 42"><path d="M12 15C5 15 3 25 6 33c1 4 3 7 6 7s5-3 6-7c3-8 1-18-6-18z"/><circle cx="6" cy="8" r="2.6"/><circle cx="11" cy="4.5" r="2.4"/><circle cx="16" cy="4.8" r="2.2"/><circle cx="20" cy="8" r="2"/></symbol></svg>
+<div id="cover"><img class="hands" src="assets/hands.webp" alt=""><div class="ct"><p class="te">శ్రీ వేంకటేశ్వర స్వామి అనుగ్రహంతో</p><img class="m" src="assets/mono.webp" alt=""><p class="te" style="font-size:1.1rem;color:#1d4f6e">సాధన – అక్షయ్ పరిణయం</p><p class="tap">Tap to open</p><p class="te">తెరవండి</p><img class="cp" src="assets/couple.webp" alt=""></div></div>
+<div id="nav"><button id="pv" aria-label="Previous">‹</button><div id="dots"></div><button id="nx" aria-label="Next">›</button></div>
+<div id="toran"><img src="assets/toran.webp" alt=""></div>
+
+<section id="hero">
+<span class="bird" style="top:28%">🦜</span><span class="bird" style="top:44%;animation-delay:-8s;font-size:1.2rem">🦋</span>
+<div style="z-index:3">
+<p class="te r">అన్నేపు వారి వివాహ ఆహ్వానము</p>
+<p class="sm r" style="--d:1">Wedding Invitation</p>
+<div class="names r" style="--d:2"><span class="script">Sadhana</span><span style="font-style:italic;font-size:1.3rem">weds</span><span class="script">Akshay</span></div>
+</div>
+<div class="win r" style="--d:3"><div class="bg"></div></div>
+<div class="dt r" style="--d:5"><b>Thursday<br>11 March 2027</b><span class="sm" style="font-size:.72rem;letter-spacing:.08em">Talegaon, Pune</span></div>
+<img class="cpl" src="assets/couple.webp" alt="">
+<img class="lot" src="assets/lotus.webp" alt="">
+</section>
+
+<section>
+<div class="glow"></div>
+<img class="mono" src="assets/mono.webp" alt="S &amp; A monogram">
+<p class="te r">మీకు, మీ కుటుంబ సభ్యులకు మా హృదయపూర్వక ఆహ్వానం</p>
+<div class="dots r" style="--d:1"><i style="--k:0">✦</i><i style="--k:1">✦</i><i style="--k:2">✦</i><i style="--k:3">✦</i><i style="--k:4">✦</i><i style="--k:5">✦</i><i style="--k:6">✦</i></div>
+<h2 class="r" style="--d:2">Seven steps.<br>Seven lifetimes.<br>One love.</h2>
+</section>
+
+<section>
+<img class="leaf l" src="assets/leafl.webp" alt=""><img class="leaf rr" src="assets/leafr.webp" alt="">
+<p class="sm r">We solicit your gracious presence</p>
+<div class="fam r" style="--d:1"><p class="sm">The Bride</p><h2>Sadhana</h2><p>Elder granddaughter of<br><b>Annepu Tavti Naidu</b> &amp; the late <b>Annepu Surya Kantham</b><br><i>Balarampuram, Srikakulam, Andhra Pradesh</i></p></div>
+<div class="script r" style="--d:2;font-size:3rem">weds</div>
+<div class="fam b r" style="--d:3"><p class="sm">The Groom</p><h2>Akshay</h2><p>Younger son of<br><b>Smt. Manisha &amp; Sri Nandkumar Viswanath Khandagale</b><br><i>Talegaon, Pune, Maharashtra</i></p></div>
+</section>
+
+<section class="tall">
+<h2 class="r">Wedding Function</h2><p class="te r" style="--d:1">వివాహ వేడుకలు</p>
+<div class="tl" id="tl">
+<div class="ev"><img src="assets/pk.webp" alt=""><div><b>Pelli Kuturu</b><span>6 March 2027<br>9:00 AM</span></div></div>
+<div class="ev"><img src="assets/en.webp" alt=""><div><b>Engagement</b><span>10 March 2027<br>1:30 PM</span></div></div>
+<div class="ev"><img src="assets/ha.webp" alt=""><div><b>Haldi</b><span>10 March 2027<br>7:30 PM</span></div></div>
+<div class="ev"><img src="assets/sa.webp" alt=""><div><b>Sangeet</b><span>10 March 2027<br>9:00 PM</span></div></div>
+<div class="ev"><img src="assets/sp.webp" alt=""><div><b>Saptapadi</b><span>11 March 2027<br>9:45 AM</span></div></div>
+<div class="ev"><img src="assets/va.webp" alt=""><div><b>Varmala</b><span>11 March 2027<br>6:44 PM</span></div></div>
+</div>
+</section>
+
+<section id="sp">
+<h2 class="r">Saptapadi</h2><p class="te r" style="--d:1">సప్తపది ఏడు అడుగులు</p>
+<div class="fire r" style="--d:2"><i></i><i></i><i></i></div>
+<div class="cap r" style="--d:3"><p class="te" id="c1"></p><b id="c2"></b><p id="c3"></p></div>
+<div class="steps r" id="st" style="--d:4"></div>
+</section>
+
+<section>
+<div class="glow" style="top:10%"></div>
+<p class="te r">సుముహూర్తం</p><h2 class="r" style="--d:1">Sumuhurtham</h2>
+<p class="r" style="--d:2;font-size:1.4rem">Thursday, 11 March 2027 · 6:44 PM</p>
+<div class="cd r" id="cd" style="--d:3"><div><span>-</span><small>Days</small></div><div><span>-</span><small>Hours</small></div><div><span>-</span><small>Mins</small></div><div><span>-</span><small>Secs</small></div></div>
+<p class="te r" style="--d:4">వివాహ వేదిక</p>
+<h2 class="r" style="--d:4">Holy Mountain Resort</h2>
+<p class="r" style="--d:5;max-width:320px">Opp. D.Y. Patil College, Varale, Talegaon Dabhade, Pune, Maharashtra 410507</p>
+<a class="btn r" style="--d:6" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Holy+Mountain+Resort+Varale+Talegaon+Dabhade+Pune">📍 Open in Maps</a>
+<img class="lot" src="assets/lotus.webp" alt="">
+</section>
+
+<section id="fin">
+<span class="bird" style="top:18%">🦜</span><span class="bird" style="top:62%;animation-delay:-9s">🦜</span>
+<p class="te r">ఆహ్వానించువారు</p>
+<div class="script r" style="--d:1">Sadhana</div><p class="r" style="--d:1;font-style:italic;font-size:1.5rem">weds</p><div class="script r" style="--d:2">Akshay</div>
+<img class="inst r" src="assets/inst.webp" alt=""><p class="sm r" style="--d:3;color:#ffe2a6">With best compliments from</p>
+<p class="r" style="--d:4;font-size:1.3rem">Annepu Tavti Naidu<br>Annepu Sarswathi<br>Naddi Bhavana<br>Naddi Naveen Kumar</p>
+<a class="btn r" style="--d:5" href="tel:+919000321971">📞 Call Annepu Tavti Naidu</a>
+</section>
+
+<script>
+(function(){
+var B=document.body;
+document.documentElement.style.overflow=B.style.overflow='hidden';
+var C=['#f59b1b','#ffc02e','#e0457b','#f4a9b9','#e0364f'];
+function petals(n){for(var i=0;i<n;i++){var p=document.createElement('div');p.className='petal';var s=8+Math.random()*10;p.style.cssText='left:'+Math.random()*100+'vw;width:'+s+'px;height:'+s*1.3+'px;background:'+C[i%5]+';animation-duration:'+(6+Math.random()*7)+'s;animation-delay:'+Math.random()*2+'s;--dx:'+(Math.random()*160-80)+'px';B.appendChild(p);setTimeout(function(x){x.remove()},15000,p)}}
+document.getElementById('cover').onclick=function(){var c=this;this.classList.add('open');B.classList.add('on');setTimeout(function(){c.remove()},1700);setTimeout(function(){go(0);petals(20)},900)};
+var fin=false,SL=[].slice.call(document.querySelectorAll('section')),cur=0,lock=false,dots=document.getElementById('dots');
+SL.forEach(function(x,i){var d=document.createElement('i');d.onclick=function(){nx(i-cur)};dots.appendChild(d)});
+function setIn(x,v){x.classList.toggle('in',v);x.querySelectorAll('.ev,.tl').forEach(function(e){e.classList.toggle('in',v)})}
+function go(n){if(n<0||n>=SL.length)return;cur=n;var ok=B.classList.contains('on');SL.forEach(function(x,i){var on=i===n;x.classList.toggle('on',on);x.classList.toggle('before',i<n);dots.children[i].className=on?'a':'';if(on&&ok)setIn(x,true);else if(x.classList.contains('in'))setTimeout(function(){if(!x.classList.contains('on'))setIn(x,false)},900)});if(SL[n].id==='fin'&&!fin&&ok){fin=true;petals(45)}}
+function nx(d){if(!B.classList.contains('on')||lock||!d)return;lock=true;setTimeout(function(){lock=false},750);go(cur+d)}
+document.getElementById('pv').onclick=function(){nx(-1)};document.getElementById('nx').onclick=function(){nx(1)};
+var tx=0,ty=0;
+addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))>45){var v=Math.abs(dx)>Math.abs(dy)?dx:dy;nx(v<0?1:-1)}},{passive:true});
+addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>25)nx(e.deltaY>0?1:-1)},{passive:true});
+addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' ')nx(1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')nx(-1)});
+go(0);
+document.querySelectorAll('.ev').forEach(function(e,i){e.style.transitionDelay=e.querySelector('div').style.transitionDelay=(i*.15)+'s'});
+var S=[['మొదటి అడుగు','First Step','అన్నవృద్ధికి','Nourishment & abundance'],['రెండవ అడుగు','Second Step','బలవృద్ధికి','Strength & vigour'],['మూడవ అడుగు','Third Step','ధనవృద్ధికి','Prosperity & wealth'],['నాల్గవ అడుగు','Fourth Step','సుఖవృద్ధికి','Happiness & joy'],['ఐదవ అడుగు','Fifth Step','ప్రజాపాలనకి','Care for the family'],['ఆరవ అడుగు','Sixth Step','దాంపత్య జీవితానికి','A harmonious married life'],['ఏడవ అడుగు','Seventh Step','సంతాన సమృద్ధికి','Blessings of children']],st=document.getElementById('st'),k=0;
+S.forEach(function(s,i){st.innerHTML+='<div><svg><use href="#ft"/></svg><br>'+(i+1)+'</div>'});
+var D=st.children;
+function show(){[].forEach.call(D,function(d,i){d.classList.toggle('on',i===k)});var s=S[k];document.getElementById('c1').textContent=s[0]+' · '+s[2];document.getElementById('c2').textContent=s[1];document.getElementById('c3').textContent=s[3];k=(k+1)%7}
+show();setInterval(show,2200);
+var T=new Date('2027-03-11T18:44:00+05:30').getTime(),sp=document.querySelectorAll('#cd span');
+function tick(){var d=Math.max(0,T-Date.now());[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60].forEach(function(v,i){sp[i].textContent=v})}
+tick();setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
